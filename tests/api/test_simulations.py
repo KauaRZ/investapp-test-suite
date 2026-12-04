@@ -65,6 +65,10 @@ def test_primeiro_mes_cresce_o_percentual_declarado(base_url, auth_headers):
     meses = data["monthly_breakdown"]
     base = data["total_portfolio_invested"] / len(meses[0]["assets"])
     ativo = meses[0]["assets"][0]
+    print("\nTOTAL INVESTIDO:", data["total_portfolio_invested"])
+    print("QUANTIDADE DE ATIVOS:", len(meses[0]["assets"]))
+    print("DADOS DO PRIMEIRO ATIVO:", ativo)
+    print("DADOS DE TODOS OS ATIVOS:", meses[0]["assets"])
     crescimento = (ativo["projected_value"] / base - 1) * 100
     assert abs(crescimento - ativo["monthly_growth_pct"]) < 0.05
 
